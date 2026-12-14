@@ -7,7 +7,7 @@ description: Privacy policy for the List Debt Android app by Dash Fusion.
 # List Debt — Privacy Policy
 
 **Effective date:** 2026-07-04
-**Last updated:** 2026-07-04
+**Last updated:** 2026-12-14
 
 ## Summary
 
@@ -15,9 +15,10 @@ List Debt is an offline-first debt & installment tracker. Your debts are
 some of the most personal data you have, and we built the app around that:
 everything you enter stays **on your device**. We do **not** create
 accounts, do **not** ask for your email, do **not** link to any bank, and
-do **not** ship any analytics or tracking SDK. The only data that leaves
-your device is what Google AdMob needs to serve ads — and AdMob never sees
-your debts.
+do **not** ship any analytics or tracking SDK. Two things leave your device,
+and only these two: what Google AdMob needs to serve ads, and what Google
+Play needs to sell and verify the optional Premium subscription. Neither
+ever sees your debts.
 
 If that's all you wanted to know, you're done. The sections below spell it
 out in detail.
@@ -39,6 +40,8 @@ leaves the device unless you explicitly export or share it.
 - Documents you attach to a debt (e.g. a contract photo or receipt PDF) —
   copied into the app's **private storage**, where no other app can read them
 - App preferences: currency, theme, reminder settings
+- A cached flag recording whether your Premium subscription is active. It
+  is never written into a backup file
 - If you enable reminders: due-date notifications are scheduled **on the
   device itself** — no server is involved
 
@@ -78,6 +81,23 @@ above is governed by Google's own policies:
 You can opt out of personalized advertising at any time via your device's
 system settings (Android: **Settings → Privacy → Ads**).
 
+### Google Play Billing (the optional Premium subscription)
+
+List Debt offers an optional **Premium** subscription (monthly or yearly)
+whose only effect is to remove ads. Everything else in the app is free.
+
+The purchase is handled entirely by **Google Play**. When you subscribe, the
+Play Store's own purchase sheet takes over — we never see, receive or store
+your name, card number, billing address or any other payment detail. The app
+only asks Play whether an active subscription exists and caches the yes/no
+answer on your device. **Settings → Restore purchases** asks Play the same
+question again.
+
+Google's handling of the purchase is governed by the
+[Google Payments privacy notice](https://payments.google.com/legaldocument?family=0.privacynotice)
+and the [Google privacy policy](https://policies.google.com/privacy). You
+manage, change or cancel the subscription in the Play Store, not in this app.
+
 ## Data we collect ourselves
 
 **None.** We don't run any backend. We have no analytics SDK, no crash
@@ -86,9 +106,11 @@ log app usage anywhere we can read it.
 
 ## Permissions the app requests
 
-- **Internet** — solely so the Google Mobile Ads SDK can fetch ads.
-  Disabling Wi-Fi/data simply means no ads load; the app still works fully
-  offline.
+- **Internet** — so the Google Mobile Ads SDK can fetch ads, and Google Play
+  can verify the optional Premium subscription. Disabling Wi-Fi/data simply
+  means no ads load; the app still works fully offline.
+- **Billing (`com.android.vending.BILLING`)** — required by Google Play so
+  the optional Premium subscription can be offered and verified.
 - **Notifications** (Android 13+, optional) — asked only when you enable
   due-date reminders, so the app can show them. Reminders are scheduled
   locally on your device.
@@ -106,6 +128,9 @@ under the COPPA framework. We do not knowingly collect data from children.
 ## Your choices
 
 - **Disable personalized ads** — Android system settings → Privacy → Ads
+- **Remove ads** — the optional Premium subscription (Settings → Premium);
+  nothing else is behind it. Every feature, export, backup and restore is
+  free
 - **Export your data** — Settings → Back up now (writes a backup file you
   control, including your attachments)
 - **Delete your data** — uninstall the app
